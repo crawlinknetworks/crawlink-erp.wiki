@@ -26,6 +26,7 @@ const schema = new mongoose.Schema({
     paidAmount: Number, // Paid amount collection from customer
     balanceAmount: Number, // Balance amount
     isPaid: { type: Boolean, default: false },
+    isCanceled: { type: Boolean, default: false },
 
     // Payment gateway
     paymentMode: String, // Online/cash
