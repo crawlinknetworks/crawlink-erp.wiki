@@ -9,6 +9,9 @@ const schema = new mongoose.Schema({
     salesUser: { type: mongoose.Schema.Types.ObjectId, ref: 'users' },
     invoice: { type: mongoose.Schema.Types.ObjectId, ref: 'billinginvoices' },
 
+    isCanceled: { type: Boolean, default: false },
+    isDelivered: { type: Boolean, default: false },
+
     orderNo: Number,
     products: [{
         product: { type: mongoose.Schema.Types.ObjectId, ref: 'billingproducts' },
