@@ -2,12 +2,12 @@ module: billing
 
 MODEL:
 ```
-
 const schema = new mongoose.Schema({
     school: { type: mongoose.Schema.Types.ObjectId, ref: 'schools' },
     salesOrg: { type: mongoose.Schema.Types.ObjectId, ref: 'schools' },
     salesUser: { type: mongoose.Schema.Types.ObjectId, ref: 'users' },
     order: { type: mongoose.Schema.Types.ObjectId, ref: 'billingorders' },
+    commission: { type: mongoose.Schema.Types.ObjectId, ref: 'billingcommissions' },
 
     invoiceNo: Number,
     note: String,  // note
@@ -25,7 +25,7 @@ const schema = new mongoose.Schema({
     totalAmount: Number, // total amount collected, actual bill amount + taxAmount
     paidAmount: Number, // Paid amount collection from customer
     balanceAmount: Number, // Balance amount
-    isPaid: Number,
+    isPaid: { type: Boolean, default: false },
 
     // Payment gateway
     paymentMode: String, // Online/cash
@@ -61,10 +61,7 @@ const schema = new mongoose.Schema({
     }],
 
     // Commission and settlement
-    isCommissionPaid: Boolean, // is commission settlement paid
     commissionAmount: Number, // commition ammount of the transation
-    commissionSettDate: Date, // commition settlement date, exact time when settle ment happen, it may group all the commission settlement on same saler same time
-    commissionSettNote: String, // Commission settlemet note
 }, { timestamps: true });
 
 ```
