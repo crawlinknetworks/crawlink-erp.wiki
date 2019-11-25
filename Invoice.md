@@ -2,6 +2,7 @@ module: billing
 
 MODEL:
 ```
+
 const schema = new mongoose.Schema({
     school: { type: mongoose.Schema.Types.ObjectId, ref: 'schools' },
     salesOrg: { type: mongoose.Schema.Types.ObjectId, ref: 'schools' },
@@ -21,12 +22,14 @@ const schema = new mongoose.Schema({
     salesAddress: { type: String, default: 'Crawlink Networks Pvt Ltd,\n#90, Balaji Complex, 1st Floor,\n3rd Main Kevempu, Kempapura,\nHebbal, Bangalore-560024\nPhone:+918048141415' },
 
     netAmount: Number, // Actual bill amount
+    taxPercent: Number,
     taxAmount: Number,  // Tax amount, inclusing all taxes.
     totalAmount: Number, // total amount collected, actual bill amount + taxAmount
     paidAmount: Number, // Paid amount collection from customer
     balanceAmount: Number, // Balance amount
     isPaid: { type: Boolean, default: false },
     isCanceled: { type: Boolean, default: false },
+    isManual: { type: Boolean, default: false }, // Is this invoice manually create
 
     // Payment gateway
     paymentMode: String, // Online/cash
@@ -45,14 +48,15 @@ const schema = new mongoose.Schema({
     },
 
     items: [{
-        _id: false,
         product: { type: mongoose.Schema.Types.ObjectId, ref: 'billingproducts' },
         name: String,
         desc: String,
         quantity: Number,
         price: Number,
-        netPrice: Number,
-        total: Number,
+        netAmount: Number,
+        totalAmount: Number,
+        taxAmount: Number,
+        taxPercent: Number,
         taxes: [{
             _id: false,
             name: String,
