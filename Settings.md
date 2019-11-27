@@ -6,8 +6,12 @@ const schema = new mongoose.Schema({
     school: { type: mongoose.Schema.Types.ObjectId, ref: 'schools' },
     enabledFeatures: [Number],
     smsSenderId: String,
+   
     billingAddress: String,
     billingTaxNo: String,
+    contactName: String,
+    contactEmail: String,
+    contactPhone: String,
 
     enabledDept: { type: Boolean, default: true },
     enabledCourse: { type: Boolean, default: true },
